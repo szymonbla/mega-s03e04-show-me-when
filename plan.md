@@ -9,14 +9,14 @@ what just broke and takes it.
 |------|-----|--------------|
 | `open-board` | on-call | opens the board; sees tonight's incidents |
 | `ack-incident` | on-call | picks an incident on the board and acks it — "I've got this one" |
-| `watch-board` | on-call | keeps the board open; it stays current without a reload |
+| `watch-board` | on-call | keeps the board open; the count updates without a reload and the viewer chooses when to show arrivals |
 
 ## Requirements
 
-- **R1** New incidents appear live at the top of the list, newest first.
+- **R1** Keep visible rows stationary. Count unseen incidents in an “N new” bar. On click, show the latest list newest first and preserve acknowledgements by ID.
 - **R2** Each incident row has an **Ack** button. Ack sends the ack (`api.ack(id)`) and marks the row acked.
 - **R3** Show a loader until incidents load.
-- **R4** The board refreshes itself every 2 seconds while open.
+- **R4** Poll every 2 seconds while open. After the first load, buffer the latest snapshot until the viewer clicks the bar.
 - **R5** Times show in the viewer's local time; day before month for EU locales (dd/mm).
 - **R6** The page names its build: `<meta name="build" content="<git sha>">` in the head and the same sha in the footer.
 
@@ -27,6 +27,7 @@ what just broke and takes it.
 | `board` | the board's main area |
 | `loader` | the loader (gone once incidents load) |
 | `empty` | what shows when there are no incidents |
+| `new-bar` | “N new” button in a reserved slot above the list, hidden at zero |
 | `incident-list` | the list |
 | `incident-row` | one incident row, with `data-id="<incident id>"` |
 | `ack` | the Ack button in a row |

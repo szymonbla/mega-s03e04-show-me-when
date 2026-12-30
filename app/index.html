@@ -17,6 +17,9 @@
       <p data-testid="loader" role="status">Loading incidents…</p>
       <p data-testid="empty" hidden>No incidents tonight.</p>
       <p id="error" role="alert" hidden></p>
+      <div class="updates" aria-live="polite">
+        <button data-testid="new-bar" hidden></button>
+      </div>
       <ul data-testid="incident-list" class="list"></ul>
     </main>
     <footer>Build <code data-testid="build-sha">BUILD_SHA</code></footer>
