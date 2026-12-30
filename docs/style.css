@@ -26,3 +26,8 @@ footer { overflow-wrap: anywhere; }
   .row time { grid-column: 1 / -1; }
   button, .acked { grid-area: 1 / 3; }
 }
+
+.updates { height: 48px; }
+.updates button { width: 100%; background: #12645c; }
+.updates button:hover { background: #084d47; }
+#error { position: fixed; bottom: 0; background: white; padding: 8px; }

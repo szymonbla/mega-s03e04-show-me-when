@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="build" content="44dc71b424c0b0279ac2b2f601c69b5ba042682f" />
+    <meta name="build" content="0c39337d13968bdf7c51a5ee114c6fd5b151bf73" />
     <title>sched-prod · incidents</title>
-    <link rel="stylesheet" href="style.css" />
-    <script type="module" src="app.js"></script>
+    <link rel="stylesheet" href="style.css?v=0c39337" />
+    <script type="module" src="app.js?v=0c39337"></script>
   </head>
   <body>
     <header>
@@ -17,8 +17,11 @@
       <p data-testid="loader" role="status">Loading incidents…</p>
       <p data-testid="empty" hidden>No incidents tonight.</p>
       <p id="error" role="alert" hidden></p>
+      <div class="updates" aria-live="polite">
+        <button data-testid="new-bar" hidden></button>
+      </div>
       <ul data-testid="incident-list" class="list"></ul>
     </main>
-    <footer>Build <code data-testid="build-sha">44dc71b424c0b0279ac2b2f601c69b5ba042682f</code></footer>
+    <footer>Build <code data-testid="build-sha">0c39337d13968bdf7c51a5ee114c6fd5b151bf73</code></footer>
   </body>
 </html>

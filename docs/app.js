@@ -72,13 +72,32 @@ function render(incidents) {
   loader.remove();
 }
 
+const newBar = document.querySelector('[data-testid="new-bar"]');
+let visibleIds;
+let latest = [];
+
+function showLatest() {
+  render(latest);
+  visibleIds = new Set(latest.map(incident => incident.id));
+  newBar.hidden = true;
+}
+
+newBar.addEventListener('click', showLatest);
+
 let refreshing = false;
 async function refresh() {
   if (refreshing) return;
   refreshing = true;
   try {
     const page = await fetchIncidents();
-    render(page.incidents);
+    latest = page.incidents;
+    if (!visibleIds) {
+      showLatest();
+    } else {
+      const count = latest.filter(incident => !visibleIds.has(incident.id)).length;
+      newBar.textContent = count + ' new';
+      newBar.hidden = count === 0;
+    }
     error.hidden = true;
   } catch {
     error.textContent = 'Could not refresh incidents. Retrying…';
